@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 256" role="img" aria-labelledby="title">
+<title id="title">AUC range across four chest radiograph encoders before and after matching, based on Luo et al., BMC Medical Imaging (2026)</title>
+<rect width="460" height="256" fill="#f7fafb"/>
+<g font-family="Arial,sans-serif" fill="#18334b">
+<text x="26" y="36" font-size="22" font-weight="bold">Chest X-ray models</text>
+<text x="431" y="36" text-anchor="end" font-size="18">AUC range</text>
+<g stroke="#c1cbd3"><path d="M160 56V199M260 56V199M360 56V199"/><path stroke="#324b63" stroke-dasharray="6 5" d="M160 56V199"/></g>
+<g font-size="20"><text x="26" y="94">Original</text><text x="26" y="165">Matched</text></g>
+<g stroke-linecap="round" stroke-width="15"><path stroke="#2163ac" d="M305 87H369"/><path stroke="#148574" d="M152 158H172"/></g>
+<g font-size="17" text-anchor="middle"><text x="160" y="225">0.5</text><text x="260" y="225">0.6</text><text x="360" y="225">0.7</text></g>
+</g></svg>
