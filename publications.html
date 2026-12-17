@@ -1,257 +1,345 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Publications — Hao Liang</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Hanken+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/demos.css">
-<script defer src="assets/demos.js"></script>
-<style>
-  :root{--ink:#0b0c0f;--ink-2:#101116;--line:rgba(236,231,223,.12);--line-soft:rgba(236,231,223,.07);
-    --text:#ece7df;--muted:#9a988f;--muted-2:#6c6b65;--accent:#c6f24e;
-    --serif:"Fraunces",Georgia,serif;--sans:"Hanken Grotesk",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--maxw:1180px;}
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{background:var(--ink);color:var(--text);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;
-    background:radial-gradient(120% 90% at 80% -10%,rgba(198,242,78,.06),transparent 55%),radial-gradient(90% 70% at 0% 110%,rgba(120,160,255,.05),transparent 55%);mix-blend-mode:screen}
-  a{color:inherit;text-decoration:none}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px;position:relative;z-index:3}
-  nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px 32px;
-    background:rgba(11,12,15,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line-soft)}
-  .brand{font-family:var(--mono);font-size:13px;letter-spacing:.04em;display:flex;align-items:center;gap:9px}
-  .brand .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
-  .nav-links{display:flex;gap:28px}
-  .nav-links a{font-size:13.5px;color:var(--muted);transition:color .25s}
-  .nav-links a:hover{color:var(--text)}
-  @media(max-width:680px){.nav-links a:not(.home){display:none}}
-  header{padding:150px 0 50px}
-  .eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:12px;margin-bottom:22px}
-  .eyebrow::before{content:"";width:34px;height:1px;background:var(--accent);opacity:.7}
-  h1{font-family:var(--serif);font-weight:340;font-size:clamp(44px,8vw,96px);line-height:.95;letter-spacing:-.02em}
-  h1 .it{font-style:italic;font-weight:300}
-  .count{font-family:var(--mono);font-size:13px;color:var(--muted);margin-top:18px}
-  main{padding-bottom:120px}
-  .pub{display:grid;grid-template-columns:clamp(205px,24vw,286px) minmax(0,1fr);align-items:center;gap:34px;padding:28px 0;border-top:1px solid var(--line);scroll-margin-top:66px}
-  .pub .venue{display:flex;align-items:center;gap:12px;font:12px/1.45 var(--mono);color:var(--accent);margin-bottom:10px}
-  .yr{color:var(--muted)}
-  .pub h4{font-size:clamp(18px,1.6vw,22px);font-weight:600;letter-spacing:-.015em;line-height:1.28;margin-bottom:9px}
-  .auth{font-size:15px;color:#b3b2aa;font-weight:300;line-height:1.55}
-  .auth .me{color:var(--text);font-style:italic;font-weight:500}
-  .auth sup,.equal sup{color:var(--accent);font-weight:600;vertical-align:super;font-size:.8em;line-height:0}
-  .equal{color:var(--muted);font-size:13px;margin-top:5px}
-  .pub .links{display:flex;flex-wrap:wrap;gap:8px 18px;font:12.5px/1.6 var(--mono);margin-top:12px}
-  .pub .links a{color:var(--text);transition:color .2s}
-  .pub .links a::before{content:"↗ ";color:var(--accent)}
-  .pub .links a:hover{color:var(--accent)}
-  .preview{display:flex;align-items:center;overflow:hidden;aspect-ratio:1.9;background:white;border-radius:10px;outline:1px solid var(--line);transition:outline-color .2s}
-  a.preview:hover,a.preview:focus-visible{outline-color:var(--accent)}
-  .preview img{width:100%;height:100%;object-fit:contain;display:block}
-  .preview.pair{aspect-ratio:2;background:var(--ink-2)}
-  .pair .player,.preview.pair img{width:50%;height:100%}
-  .pair .playback{bottom:6px;right:6px;width:28px;height:28px}
-  #deflect .preview{aspect-ratio:1.494}
-  #celeba .preview{aspect-ratio:2}
-  @media(max-width:760px){
-    .wrap{padding:0 22px}
-    header{padding:110px 0 36px}
-    .pub{grid-template-columns:1fr;gap:18px;padding:26px 0}
-    .preview{width:100%;max-width:440px;justify-self:center}
-    .pub .links{gap:6px 15px}
-  }
-  footer{border-top:1px solid var(--line-soft);padding:30px 0 50px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-family:var(--mono);font-size:12px;color:var(--muted-2)}
-  .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
-  .reveal.in{opacity:1;transform:none}
-  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Publications — Hao Liang</title>
+  <meta name="description" content="Hao Liang’s papers, figures and code on 3D humans, generative models, visual bias, medical imaging and distributed learning.">
+  <link rel="canonical" href="https://hliang2.github.io/publications.html">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/demos.css">
+  <link rel="stylesheet" href="assets/papers.css">
+  <script defer src="assets/site.js"></script>
+  <script defer src="assets/demos.js"></script>
+  <script defer src="assets/papers.js"></script>
 </head>
-<body>
-<nav>
-  <a class="brand" href="index.html"><span class="dot"></span>HAO&nbsp;LIANG</a>
-  <div class="nav-links">
-    <a class="home" href="index.html">&larr; Home</a>
-    <a href="index.html#work">Work</a>
-    <a href="index.html#teaching">Teaching</a>
-    <a href="index.html#contact">Contact</a>
-  </div>
-</nav>
-<header>
-  <div class="wrap">
-    <div class="eyebrow">Publications</div>
-    <h1>Full <span class="it">record.</span></h1>
-  </div>
-</header>
-<main>
-  <div class="wrap">
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <div class="shell bar">
+      <a class="brand" href="index.html#top" aria-label="Hao Liang, home">Hao Liang</a>
+      <button type="button" class="menu" aria-controls="nav" aria-expanded="false" aria-label="Toggle menu" hidden><span></span><span></span></button>
+      <nav id="nav" aria-label="Main">
+        <a href="index.html#work">Research</a>
+        <a href="publications.html" aria-current="page">Publications</a>
+        <a href="index.html#about">About</a>
+        <a href="#contact">Contact</a>
+        <a class="cv" href="assets/CV.pdf" target="_blank" rel="noopener" aria-label="Curriculum vitae (PDF)">CV <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="papers-page shell">
+    <div class="papers-heading">
+      <h1>Publications<sup id="paper-count" aria-hidden="true">15</sup></h1>
+      <label class="paper-search" hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+          <circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/>
+        </svg>
+        <input type="search" id="paper-query" placeholder="Search titles, authors, venues" aria-label="Search publications by title, author, venue or year" aria-keyshortcuts="/" autocomplete="off">
+        <kbd aria-hidden="true">/</kbd>
+      </label>
+    </div>
+    <div class="paper-filters" role="group" aria-label="Filter by research topic" hidden>
+      <button type="button" data-topic="" aria-pressed="true">All</button>
+      <button type="button" data-topic="3d" aria-pressed="false">3D humans</button>
+      <button type="button" data-topic="generative" aria-pressed="false">Generative models</button>
+      <button type="button" data-topic="bias" aria-pressed="false">Fairness &amp; bias</button>
+      <button type="button" data-topic="medical" aria-pressed="false">Medical imaging</button>
+      <button type="button" data-topic="federated" aria-pressed="false">Federated &amp; distributed learning</button>
+    </div>
+    <span id="paper-status" role="status" class="paper-sr"></span>
+    <div class="paper-empty" hidden>
+      <p>No papers match these filters.</p>
+      <button type="button">Clear search and filters</button>
+    </div>
 
-      <article class="pub reveal" id="splatshot">
-        <a class="preview" href="assets/publications/splatshot.webp" target="_blank" rel="noopener"><img loading="lazy" src="assets/publications/splatshot.webp" alt="Reference photo, original capture, edited scene and two novel views"></a>
-        <div>
-          <div class="venue">arXiv<span class="yr">2026</span></div>
-          <h4>SplatShot: Replacing People in 3D Gaussian Splatting Scenes from a Single Photo</h4>
-          <div class="auth"><span class="me">Hao Liang</span>, Zhixuan Ge, Soumendu Majee, Joanni Li, Ashok Veeraraghavan, Guha Balakrishnan</div>
-          <div class="links"><a href="https://arxiv.org/abs/2606.01493" target="_blank" rel="noopener">arXiv</a> <a href="https://github.com/hliang2/SplatShot" target="_blank" rel="noopener">Code</a> <a href="index.html#splatshot">Video</a></div>
-        </div>
-      </article>
-
-      <article class="pub reveal" id="carousel">
-        <div class="preview pair" data-demo="Carousel preview">
-          <img loading="lazy" src="assets/publications/carousel-portrait.jpg" alt="Reference photo of a smiling woman">
-          <div class="player">
-            <video muted loop playsinline controls preload="none" src="assets/publications/carousel-portrait.mp4" poster="assets/publications/carousel-portrait-poster.jpg" aria-label="360° video generated from the reference photo"></video>
-            <button class="playback" type="button" hidden></button>
+    <section class="paper-year" aria-labelledby="year-2026">
+      <h2 id="year-2026">2026</h2>
+      <div>
+        <article class="pub" id="splatshot" data-topics="3d generative" data-keywords="3DGS novel views person replacement diffusion">
+          <a class="preview" href="assets/publications/splatshot.webp" target="_blank" rel="noopener" aria-label="Enlarge figure for SplatShot: Replacing People in 3D Gaussian Splatting Scenes from a Single Photo">
+            <img loading="lazy" src="assets/publications/splatshot.webp" alt="Reference photo, original capture, edited scene and two novel views">
+          </a>
+          <div class="paper-info">
+            <div class="venue">arXiv</div>
+            <h3>SplatShot: Replacing People in 3D Gaussian Splatting Scenes from a Single Photo</h3>
+            <div class="auth"><span class="me">Hao Liang</span>, Zhixuan Ge, Soumendu Majee, Joanni Li, Ashok Veeraraghavan, Guha Balakrishnan</div>
+            <div class="links">
+              <a href="https://arxiv.org/abs/2606.01493" rel="noopener" target="_blank">arXiv</a>
+              <a href="https://github.com/hliang2/SplatShot" rel="noopener" target="_blank">Code</a>
+              <a href="index.html#splatshot">Video</a>
+            </div>
           </div>
-        </div>
-        <div>
-          <div class="venue">Manuscript<span class="yr">2026</span></div>
-          <h4>Carousel: Consistent 360° Views from a Single Image via Dense Path-Traced Supervision</h4>
-          <div class="auth"><span class="me">Hao Liang</span>, Loc Huynh, Ankur Gupta, Brent Watkins, Joe Weidenbach, Hang Li, Shenlai Gao, Jingbo Liu, Guha Balakrishnan, Yanghai Tsin, Leon Jeong Wook Park</div>
-          <div class="links"><a href="index.html#carousel">Video demos</a></div>
-        </div>
-      </article>
+        </article>
+        <article class="pub" id="carousel" data-topics="3d generative" data-keywords="video generation novel views 360 turnarounds">
+          <div class="preview pair" data-demo="Carousel preview">
+            <img loading="lazy" src="assets/publications/carousel-portrait.jpg" alt="Reference photo of a smiling woman">
+            <div class="player">
+              <video muted loop playsinline controls preload="none" src="assets/publications/carousel-portrait.mp4" poster="assets/publications/carousel-portrait-poster.jpg" aria-label="360° video generated from the reference photo"></video>
+              <button class="playback" type="button" hidden></button>
+            </div>
+          </div>
+          <div class="paper-info">
+            <div class="venue">Manuscript</div>
+            <h3>Carousel: Consistent 360° Views from a Single Image via Dense Path-Traced Supervision</h3>
+            <div class="auth"><span class="me">Hao Liang</span>, Loc Huynh, Ankur Gupta, Brent Watkins, Joe Weidenbach, Hang Li, Shenlai Gao, Jingbo Liu, Guha Balakrishnan, Yanghai Tsin, Leon Jeong Wook Park</div>
+            <div class="links">
+              <a href="index.html#carousel">Video demos</a>
+            </div>
+          </div>
+        </article>
+        <article class="pub" id="deflect" data-topics="3d" data-keywords="portrait decomposition reflectance relighting">
+          <a class="preview" href="assets/publications/deflect.webp" target="_blank" rel="noopener" aria-label="Enlarge figure for Deflect: Seeing a Face in Reflected and Scattered Light">
+            <img loading="lazy" src="assets/publications/deflect.webp" alt="Portrait separated into scattered and reflected light with an energy mask">
+          </a>
+          <div class="paper-info">
+            <div class="venue">Manuscript</div>
+            <h3>Deflect: Seeing a Face in Reflected and Scattered Light</h3>
+            <div class="auth"><span class="me">Hao Liang</span>, Ankur Gupta, Loc Huynh, Brent Watkins, Joe Weidenbach, Hang Li, Shenlai Gao, Jingbo Liu, Guha Balakrishnan, Yanghai Tsin, Leon Jeong Wook Park</div>
+            <div class="links">
+              <a href="assets/publications/deflect.webp" rel="noopener" target="_blank">Teaser</a>
+            </div>
+          </div>
+        </article>
+        <article class="pub" id="bmc" data-topics="medical bias" data-keywords="chest x-ray equal contribution co-first authors">
+          <a class="preview" href="assets/publications/bmc.svg" target="_blank" rel="noopener" aria-label="Enlarge figure for Can chest radiographs detect inguinal hernia in children? A study of confounding">
+            <img loading="lazy" src="assets/publications/bmc.svg" alt="AUC ranges of 0.645–0.709 before matching and 0.492–0.512 after matching on age, acquisition and sex">
+          </a>
+          <div class="paper-info">
+            <div class="venue">BMC Medical Imaging</div>
+            <h3>Can chest radiographs detect inguinal hernia in children? A study of confounding</h3>
+            <div class="auth">Jin Luo<sup>*</sup>, <span class="me">Hao Liang</span><sup>*</sup>, Chaosheng He, Fang Lin</div>
+            <div class="equal"><sup>*</sup> Equal contribution (co-first authors)</div>
+            <div class="links">
+              <a href="https://doi.org/10.1186/s12880-026-02923-x" rel="noopener" target="_blank">Article</a>
+            </div>
+          </div>
+        </article>
+        <article class="pub" id="celeba" data-topics="3d" data-keywords="face reconstruction 3DGS">
+          <a class="preview" href="assets/publications/celeba.webp" target="_blank" rel="noopener" aria-label="Enlarge figure for CelebA-3D: A Large-Scale 3D In-the-Wild Face Dataset">
+            <img loading="lazy" src="assets/publications/celeba.webp" alt="CelebA portrait and its reconstructed 3D avatar">
+          </a>
+          <div class="paper-info">
+            <div class="venue">Submitted</div>
+            <h3>CelebA-3D: A Large-Scale 3D In-the-Wild Face Dataset</h3>
+            <div class="auth"><span class="me">Hao Liang</span>, Guha Balakrishnan</div>
+            <div class="links">
+              <a href="https://github.com/hliang2/celeba-3d" rel="noopener" target="_blank">Code</a>
+              <a href="https://hliang2.github.io/celeba-3d/" rel="noopener" target="_blank">Project</a>
+            </div>
+          </div>
+        </article>
+        <article class="pub" id="fastavatar" data-topics="3d" data-keywords="3DGS novel views face reconstruction">
+          <a class="preview" href="assets/publications/fastavatar.jpg" target="_blank" rel="noopener" aria-label="Enlarge figure for FastAvatar: Single-Image 3D Gaussian Face Avatars through Canonical Template and Residual Learning">
+            <img loading="lazy" src="assets/publications/fastavatar.jpg" alt="FastAvatar reconstruction pipeline and novel views">
+          </a>
+          <div class="paper-info">
+            <div class="venue">TMLR</div>
+            <h3>FastAvatar: Single-Image 3D Gaussian Face Avatars through Canonical Template and Residual Learning</h3>
+            <div class="auth"><span class="me">Hao Liang</span>, Zhixuan Ge, Soumendu Majee, Ashish Tiwari, G.M. Dilshan Godaliyadda, Ashok Veeraraghavan, Guha Balakrishnan</div>
+            <div class="links">
+              <a href="https://openreview.net/pdf?id=4WnbCj0v0K" rel="noopener" target="_blank">PDF</a>
+              <a href="https://github.com/hliang2/FastAvatar" rel="noopener" target="_blank">Code</a>
+              <a href="https://hliang2.github.io/FastAvatar/" rel="noopener" target="_blank">Project</a>
+              <a href="https://x.com/janusch_patas/status/1960589930620707201" rel="noopener" target="_blank">Twitter</a>
+              <a href="https://zhuanlan.zhihu.com/p/1944046184273535746" rel="noopener" target="_blank">Zhihu</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
 
-      <article class="pub reveal" id="deflect">
-        <a class="preview" href="assets/publications/deflect.webp" target="_blank" rel="noopener"><img loading="lazy" src="assets/publications/deflect.webp" alt="Portrait separated into scattered and reflected light with an energy mask"></a>
-        <div>
-          <div class="venue">Manuscript<span class="yr">2026</span></div>
-          <h4>Deflect: Seeing a Face in Reflected and Scattered Light</h4>
-          <div class="auth"><span class="me">Hao Liang</span>, Ankur Gupta, Loc Huynh, Brent Watkins, Joe Weidenbach, Hang Li, Shenlai Gao, Jingbo Liu, Guha Balakrishnan, Yanghai Tsin, Leon Jeong Wook Park</div>
-          <div class="links"><a href="assets/publications/deflect.webp" target="_blank" rel="noopener">Teaser</a></div>
-        </div>
-      </article>
+    <section class="paper-year" aria-labelledby="year-2024">
+      <h2 id="year-2024">2024</h2>
+      <div>
+        <article class="pub" id="wacv" data-topics="bias" data-keywords="computer vision generalization">
+          <a class="preview" href="assets/publications/wacv.webp" target="_blank" rel="noopener" aria-label="Enlarge figure for Linking Convolutional Kernel Size to Generalization Bias in Face Analysis CNNs">
+            <img loading="lazy" src="assets/publications/wacv.webp" alt="Diagram of a frequency perturbation applied to face images">
+          </a>
+          <div class="paper-info">
+            <div class="venue">WACV</div>
+            <h3>Linking Convolutional Kernel Size to Generalization Bias in Face Analysis CNNs</h3>
+            <div class="auth"><span class="me">Hao Liang</span>, Josue Ortega Caro, Vikram Maheshri, Ankit B. Patel, Guha Balakrishnan</div>
+            <div class="links">
+              <a href="https://openaccess.thecvf.com/content/WACV2024/papers/Liang_Linking_Convolutional_Kernel_Size_to_Generalization_Bias_in_Face_Analysis_WACV_2024_paper.pdf" rel="noopener" target="_blank">PDF</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
 
-      <article class="pub reveal" id="bmc">
-        <a class="preview" href="assets/publications/bmc.svg" target="_blank" rel="noopener"><img loading="lazy" src="assets/publications/bmc.svg" alt="AUC ranges of 0.645–0.709 before matching and 0.492–0.512 after matching on age, acquisition and sex"></a>
-        <div>
-          <div class="venue">BMC Medical Imaging<span class="yr">2026</span></div>
-          <h4>Can chest radiographs detect inguinal hernia in children? A study of confounding</h4>
-          <div class="auth">Jin Luo<sup>*</sup>, <span class="me">Hao Liang</span><sup>*</sup>, Chaosheng He, Fang Lin</div>
-          <div class="equal"><sup>*</sup> Equal contribution (co-first authors)</div>
-          <div class="links"><a href="https://doi.org/10.1186/s12880-026-02923-x" target="_blank" rel="noopener">Article</a></div>
-        </div>
-      </article>
+    <section class="paper-year" aria-labelledby="year-2023">
+      <h2 id="year-2023">2023</h2>
+      <div>
+        <article class="pub" id="iccv" data-topics="bias" data-keywords="computer vision fairness">
+          <a class="preview" href="assets/publications/iccv.webp" target="_blank" rel="noopener" aria-label="Enlarge figure for Benchmarking Algorithmic Bias in Face Recognition: An Experimental Approach Using Synthetic Faces and Human Evaluation">
+            <img loading="lazy" src="assets/publications/iccv.webp" alt="Synthetic face prototypes spanning demographic attributes">
+          </a>
+          <div class="paper-info">
+            <div class="venue">ICCV</div>
+            <h3>Benchmarking Algorithmic Bias in Face Recognition: An Experimental Approach Using Synthetic Faces and Human Evaluation</h3>
+            <div class="auth"><span class="me">Hao Liang</span>, Pietro Perona, Guha Balakrishnan</div>
+            <div class="links">
+              <a href="https://openaccess.thecvf.com/content/ICCV2023/papers/Liang_Benchmarking_Algorithmic_Bias_in_Face_Recognition_An_Experimental_Approach_Using_ICCV_2023_paper.pdf" rel="noopener" target="_blank">PDF</a>
+              <a href="https://hliang2.github.io/BenchmarkingReco/" rel="noopener" target="_blank">Project</a>
+              <a href="https://github.com/hliang2/BenchmarkingReco" rel="noopener" target="_blank">Code</a>
+              <a href="https://rice.app.box.com/s/0t7dtfurh8jf80mhq3f7s8nbya2g58w9" rel="noopener" target="_blank">Dataset</a>
+            </div>
+          </div>
+        </article>
+        <article class="pub" id="xray" data-topics="medical" data-keywords="chest radiographs biometrics">
+          <a class="preview" href="assets/publications/xray.webp" target="_blank" rel="noopener" aria-label="Enlarge figure for X-ray Recognition: Patient Identification from X-rays using a Contrastive Objective">
+            <img loading="lazy" src="assets/publications/xray.webp" alt="Chest radiographs from two example patients at different visits">
+          </a>
+          <div class="paper-info">
+            <div class="venue">arXiv</div>
+            <h3>X-ray Recognition: Patient Identification from X-rays using a Contrastive Objective</h3>
+            <div class="auth"><span class="me">Hao Liang</span>, Kevin Ni, Guha Balakrishnan</div>
+            <div class="links">
+              <a href="https://arxiv.org/pdf/2305.00149" rel="noopener" target="_blank">PDF</a>
+            </div>
+          </div>
+        </article>
+        <article class="pub" id="midl" data-topics="medical bias generative" data-keywords="chest radiographs generative adversarial networks">
+          <a class="preview" href="assets/publications/midl.webp" target="_blank" rel="noopener" aria-label="Enlarge figure for Visualizing Chest X-ray Dataset Biases using GANs">
+            <img loading="lazy" src="assets/publications/midl.webp" alt="GAN visualizations of differences between chest radiograph datasets">
+          </a>
+          <div class="paper-info">
+            <div class="venue">MIDL</div>
+            <h3>Visualizing Chest X-ray Dataset Biases using GANs</h3>
+            <div class="auth"><span class="me">Hao Liang</span>, Kevin Ni, Guha Balakrishnan</div>
+            <div class="links">
+              <a href="https://arxiv.org/abs/2305.00147" rel="noopener" target="_blank">Paper</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
 
-      <article class="pub reveal" id="celeba">
-        <a class="preview" href="assets/publications/celeba.webp" target="_blank" rel="noopener"><img loading="lazy" src="assets/publications/celeba.webp" alt="CelebA portrait and its reconstructed 3D avatar"></a>
-        <div>
-          <div class="venue">subm.<span class="yr">2026</span></div>
-          <h4>CelebA-3D: A Large-Scale 3D In-the-Wild Face Dataset</h4>
-          <div class="auth"><span class="me">Hao Liang</span>, Guha Balakrishnan</div>
-          <div class="links"><a href="https://github.com/hliang2/celeba-3d" target="_blank" rel="noopener">Code</a> <a href="https://hliang2.github.io/celeba-3d/" target="_blank" rel="noopener">Project</a></div>
-        </div>
-      </article>
+    <section class="paper-year" aria-labelledby="year-2022">
+      <h2 id="year-2022">2022</h2>
+      <div>
+        <article class="pub" id="aaai" data-topics="generative" data-keywords="generative adversarial networks rare class">
+          <a class="preview" href="assets/publications/aaai.webp" target="_blank" rel="noopener" aria-label="Enlarge figure for RareGAN: Generating Samples for Rare Classes">
+            <img loading="lazy" src="assets/publications/aaai.webp" alt="Samples of handwritten zeros from RareGAN and baselines">
+          </a>
+          <div class="paper-info">
+            <div class="venue">AAAI</div>
+            <h3>RareGAN: Generating Samples for Rare Classes</h3>
+            <div class="auth">Zinan Lin, <span class="me">Hao Liang</span>, Giulia Fanti, Vyas Sekar</div>
+            <div class="links">
+              <a href="https://arxiv.org/pdf/2203.10674" rel="noopener" target="_blank">PDF</a>
+              <a href="https://github.com/fjxmlzn/RareGAN" rel="noopener" target="_blank">Code</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
 
-      <article class="pub reveal" id="fastavatar">
-        <a class="preview" href="assets/publications/fastavatar.jpg" target="_blank" rel="noopener"><img loading="lazy" src="assets/publications/fastavatar.jpg" alt="FastAvatar reconstruction pipeline and novel views"></a>
-        <div>
-          <div class="venue">TMLR<span class="yr">2026</span></div>
-          <h4>FastAvatar: Single-Image 3D Gaussian Face Avatars through Canonical Template and Residual Learning</h4>
-          <div class="auth"><span class="me">Hao Liang</span>, Zhixuan Ge, Soumendu Majee, Ashish Tiwari, G.M. Dilshan Godaliyadda, Ashok Veeraraghavan, Guha Balakrishnan</div>
-          <div class="links"><a href="https://openreview.net/pdf?id=4WnbCj0v0K" target="_blank" rel="noopener">PDF</a> <a href="https://github.com/hliang2/FastAvatar" target="_blank" rel="noopener">Code</a> <a href="https://hliang2.github.io/FastAvatar/" target="_blank" rel="noopener">Project</a> <a href="https://x.com/janusch_patas/status/1960589930620707201" target="_blank" rel="noopener">Twitter</a> <a href="https://zhuanlan.zhihu.com/p/1944046184273535746" target="_blank" rel="noopener">Zhihu</a></div>
-        </div>
-      </article>
+    <section class="paper-year" aria-labelledby="year-2021">
+      <h2 id="year-2021">2021</h2>
+      <div>
+        <article class="pub" id="tsp" data-topics="federated" data-keywords="optimization">
+          <a class="preview" href="assets/publications/tsp.webp" target="_blank" rel="noopener" aria-label="Enlarge figure for A Novel Framework for the Analysis and Design of Heterogeneous Federated Learning">
+            <img loading="lazy" src="assets/publications/tsp.webp" alt="Model updates under different local solvers">
+          </a>
+          <div class="paper-info">
+            <div class="venue">IEEE TSP</div>
+            <h3>A Novel Framework for the Analysis and Design of Heterogeneous Federated Learning</h3>
+            <div class="auth">Jianyu Wang, Qinghua Liu, <span class="me">Hao Liang</span>, Gauri Joshi, H. Vincent Poor</div>
+            <div class="links">
+              <a href="https://www.pdl.cmu.edu/ftp/BigLearning/Novel_Framework.pdf" rel="noopener" target="_blank">PDF</a>
+              <a href="https://ieeexplore.ieee.org/abstract/document/9521822" rel="noopener" target="_blank">Publisher</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
 
-      <article class="pub reveal" id="wacv">
-        <a class="preview" href="assets/publications/wacv.webp" target="_blank" rel="noopener"><img loading="lazy" src="assets/publications/wacv.webp" alt="Diagram of a frequency perturbation applied to face images"></a>
-        <div>
-          <div class="venue">WACV<span class="yr">2024</span></div>
-          <h4>Linking Convolutional Kernel Size to Generalization Bias in Face Analysis CNNs</h4>
-          <div class="auth"><span class="me">Hao Liang</span>, Josue Ortega Caro, Vikram Maheshri, Ankit B. Patel, Guha Balakrishnan</div>
-          <div class="links"><a href="https://openaccess.thecvf.com/content/WACV2024/papers/Liang_Linking_Convolutional_Kernel_Size_to_Generalization_Bias_in_Face_Analysis_WACV_2024_paper.pdf" target="_blank" rel="noopener">PDF</a></div>
-        </div>
-      </article>
+    <section class="paper-year" aria-labelledby="year-2020">
+      <h2 id="year-2020">2020</h2>
+      <div>
+        <article class="pub" id="neurips" data-topics="federated" data-keywords="FedNova federated learning">
+          <a class="preview" href="assets/publications/neurips.webp" target="_blank" rel="noopener" aria-label="Enlarge figure for Tackling the Objective Inconsistency Problem in Heterogeneous Federated Optimization">
+            <img loading="lazy" src="assets/publications/neurips.webp" alt="Model trajectories for homogeneous and heterogeneous updates">
+          </a>
+          <div class="paper-info">
+            <div class="venue">NeurIPS</div>
+            <h3>Tackling the Objective Inconsistency Problem in Heterogeneous Federated Optimization</h3>
+            <div class="auth">Jianyu Wang, Qinghua Liu, <span class="me">Hao Liang</span>, Gauri Joshi, H. Vincent Poor</div>
+            <div class="links">
+              <a href="https://proceedings.neurips.cc/paper/2020/hash/564127c03caab942e503ee6f810f54fd-Abstract.html" rel="noopener" target="_blank">Paper</a>
+              <a href="https://github.com/JYWa/FedNova" rel="noopener" target="_blank">Code</a>
+            </div>
+          </div>
+        </article>
+        <article class="pub" id="isvc" data-topics="generative" data-keywords="voice to face">
+          <a class="preview" href="assets/publications/isvc.webp" target="_blank" rel="noopener" aria-label="Enlarge figure for Controlled AutoEncoders to Generate Faces from Voices">
+            <img loading="lazy" src="assets/publications/isvc.webp" alt="Examples from the voice-to-face experiment">
+          </a>
+          <div class="paper-info">
+            <div class="venue">ISVC</div>
+            <h3>Controlled AutoEncoders to Generate Faces from Voices</h3>
+            <div class="auth"><span class="me">Hao Liang</span>, Lulan Yu, Guikang Xu, Bhiksha Raj, Rita Singh</div>
+            <div class="links">
+              <a href="https://arxiv.org/pdf/2107.07988" rel="noopener" target="_blank">PDF</a>
+              <a href="https://link.springer.com/chapter/10.1007/978-3-030-64556-4_37" rel="noopener" target="_blank">Publisher</a>
+            </div>
+          </div>
+        </article>
+        <article class="pub" id="icassp" data-topics="federated" data-keywords="distributed optimization training">
+          <a class="preview" href="assets/publications/icassp.webp" target="_blank" rel="noopener" aria-label="Enlarge figure for Overlap Local-SGD: An Algorithmic Approach to Hide Communication Delays in Distributed SGD">
+            <img loading="lazy" src="assets/publications/icassp.webp" alt="Timeline of overlapping communication and local updates">
+          </a>
+          <div class="paper-info">
+            <div class="venue">ICASSP</div>
+            <h3>Overlap Local-SGD: An Algorithmic Approach to Hide Communication Delays in Distributed SGD</h3>
+            <div class="auth">Jianyu Wang, <span class="me">Hao Liang</span>, Gauri Joshi</div>
+            <div class="links">
+              <a href="https://arxiv.org/pdf/2002.09539" rel="noopener" target="_blank">PDF</a>
+              <a href="https://ieeexplore.ieee.org/abstract/document/9053834" rel="noopener" target="_blank">Publisher</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
 
-      <article class="pub reveal" id="xray">
-        <a class="preview" href="assets/publications/xray.webp" target="_blank" rel="noopener"><img loading="lazy" src="assets/publications/xray.webp" alt="Chest radiographs from two example patients at different visits"></a>
+    <dialog id="paper-viewer" aria-labelledby="paper-caption">
+      <form method="dialog">
+        <h2 id="paper-caption"></h2>
+        <button aria-label="Close figure" autofocus>
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 2l12 12m0-12L2 14"/></svg>
+        </button>
+      </form>
+      <div class="paper-figure"></div>
+      <div class="paper-actions">
+        <a target="_blank" rel="noopener">Open image</a>
+        <button type="button" data-step="-1" aria-label="Previous figure">←</button>
+        <button type="button" data-step="1" aria-label="Next figure">→</button>
+      </div>
+    </dialog>
+  </main>
+  <footer id="contact">
+    <div class="shell">
+      <div class="contact-info">
         <div>
-          <div class="venue">arXiv<span class="yr">2024</span></div>
-          <h4>X-ray Recognition: Patient Identification from X-rays using a Contrastive Objective</h4>
-          <div class="auth"><span class="me">Hao Liang</span>, Kevin Ni, Guha Balakrishnan</div>
-          <div class="links"><a href="https://arxiv.org/pdf/2305.00149" target="_blank" rel="noopener">PDF</a></div>
+          <h2 class="micro">Contact</h2>
+          <a class="email" href="mailto:hl106@rice.edu">hl106@rice.edu <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
         </div>
-      </article>
-
-      <article class="pub reveal" id="iccv">
-        <a class="preview" href="assets/publications/iccv.webp" target="_blank" rel="noopener"><img loading="lazy" src="assets/publications/iccv.webp" alt="Synthetic face prototypes spanning demographic attributes"></a>
-        <div>
-          <div class="venue">ICCV<span class="yr">2023</span></div>
-          <h4>Benchmarking Algorithmic Bias in Face Recognition: An Experimental Approach Using Synthetic Faces and Human Evaluation</h4>
-          <div class="auth"><span class="me">Hao Liang</span>, Pietro Perona, Guha Balakrishnan</div>
-          <div class="links"><a href="https://openaccess.thecvf.com/content/ICCV2023/papers/Liang_Benchmarking_Algorithmic_Bias_in_Face_Recognition_An_Experimental_Approach_Using_ICCV_2023_paper.pdf" target="_blank" rel="noopener">PDF</a> <a href="https://hliang2.github.io/BenchmarkingReco/" target="_blank" rel="noopener">Project</a> <a href="https://github.com/hliang2/BenchmarkingReco" target="_blank" rel="noopener">Code</a> <a href="https://rice.app.box.com/s/0t7dtfurh8jf80mhq3f7s8nbya2g58w9" target="_blank" rel="noopener">Dataset</a></div>
-        </div>
-      </article>
-
-      <article class="pub reveal" id="midl">
-        <a class="preview" href="assets/publications/midl.webp" target="_blank" rel="noopener"><img loading="lazy" src="assets/publications/midl.webp" alt="GAN visualizations of differences between chest radiograph datasets"></a>
-        <div>
-          <div class="venue">MIDL<span class="yr">2023</span></div>
-          <h4>Visualizing Chest X-ray Dataset Biases using GANs</h4>
-          <div class="auth"><span class="me">Hao Liang</span>, Kevin Ni, Guha Balakrishnan</div>
-          <div class="links"><a href="https://arxiv.org/abs/2305.00147" target="_blank" rel="noopener">PDF</a></div>
-        </div>
-      </article>
-
-      <article class="pub reveal" id="aaai">
-        <a class="preview" href="assets/publications/aaai.webp" target="_blank" rel="noopener"><img loading="lazy" src="assets/publications/aaai.webp" alt="Samples of handwritten zeros from RareGAN and baselines"></a>
-        <div>
-          <div class="venue">AAAI<span class="yr">2022</span></div>
-          <h4>RareGAN: Generating Samples for Rare Classes</h4>
-          <div class="auth">Zinan Lin, <span class="me">Hao Liang</span>, Giulia Fanti, Vyas Sekar</div>
-          <div class="links"><a href="https://arxiv.org/abs/2006.10260" target="_blank" rel="noopener">PDF</a> <a href="https://github.com/fjxmlzn/RareGAN" target="_blank" rel="noopener">Code</a></div>
-        </div>
-      </article>
-
-      <article class="pub reveal" id="tsp">
-        <a class="preview" href="assets/publications/tsp.webp" target="_blank" rel="noopener"><img loading="lazy" src="assets/publications/tsp.webp" alt="Model updates under different local solvers"></a>
-        <div>
-          <div class="venue">IEEE TSP<span class="yr">2021</span></div>
-          <h4>A Novel Framework for the Analysis and Design of Heterogeneous Federated Learning</h4>
-          <div class="auth">Jianyu Wang, Qinghua Liu, <span class="me">Hao Liang</span>, Gauri Joshi, H. Vincent Poor</div>
-          <div class="links"><a href="https://ieeexplore.ieee.org/abstract/document/9521822" target="_blank" rel="noopener">PDF</a></div>
-        </div>
-      </article>
-
-      <article class="pub reveal" id="neurips">
-        <a class="preview" href="assets/publications/neurips.webp" target="_blank" rel="noopener"><img loading="lazy" src="assets/publications/neurips.webp" alt="Model trajectories for homogeneous and heterogeneous updates"></a>
-        <div>
-          <div class="venue">NeurIPS<span class="yr">2020</span></div>
-          <h4>Tackling the Objective Inconsistency Problem in Heterogeneous Federated Optimization</h4>
-          <div class="auth">Jianyu Wang, Qinghua Liu, <span class="me">Hao Liang</span>, Gauri Joshi, H. Vincent Poor</div>
-          <div class="links"><a href="https://proceedings.neurips.cc/paper/2020/hash/564127c03caab942e503ee6f810f54fd-Abstract.html" target="_blank" rel="noopener">PDF</a> <a href="https://github.com/JYWa/FedNova" target="_blank" rel="noopener">Code</a></div>
-        </div>
-      </article>
-
-      <article class="pub reveal" id="isvc">
-        <a class="preview" href="assets/publications/isvc.webp" target="_blank" rel="noopener"><img loading="lazy" src="assets/publications/isvc.webp" alt="Examples from the voice-to-face experiment"></a>
-        <div>
-          <div class="venue">ISVC<span class="yr">2020</span></div>
-          <h4>Controlled AutoEncoders to Generate Faces from Voices</h4>
-          <div class="auth"><span class="me">Hao Liang</span>, Lulan Yu, Guikang Xu, Bhiksha Raj, Rita Singh</div>
-          <div class="links"><a href="https://link.springer.com/chapter/10.1007/978-3-030-64556-4_37" target="_blank" rel="noopener">PDF</a></div>
-        </div>
-      </article>
-
-      <article class="pub reveal" id="icassp">
-        <a class="preview" href="assets/publications/icassp.webp" target="_blank" rel="noopener"><img loading="lazy" src="assets/publications/icassp.webp" alt="Timeline of overlapping communication and local updates"></a>
-        <div>
-          <div class="venue">ICASSP<span class="yr">2020</span></div>
-          <h4>Overlap Local-SGD: An Algorithmic Approach to Hide Communication Delays in Distributed SGD</h4>
-          <div class="auth">Jianyu Wang, <span class="me">Hao Liang</span>, Gauri Joshi</div>
-          <div class="links"><a href="https://ieeexplore.ieee.org/abstract/document/9053834" target="_blank" rel="noopener">PDF</a></div>
-        </div>
-      </article>
-
-    <footer>
-      <span>Houston, TX &middot; Rice University</span>
-      <span>&copy; 2025 Hao Liang</span>
-    </footer>
-  </div>
-</main>
-<script>
-  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.1});
-  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-</script>
+        <nav aria-label="Profiles">
+          <a href="https://scholar.google.com/citations?user=9mdAaEEAAAAJ&amp;hl=en">Google Scholar</a>
+          <a href="https://github.com/hliang2">GitHub</a>
+          <a href="https://www.linkedin.com/in/hao-liang-5b5020198/">LinkedIn</a>
+          <a href="assets/CV.pdf">CV</a>
+        </nav>
+      </div>
+      <div class="colophon">
+        <span>© 2026 Hao Liang</span>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
