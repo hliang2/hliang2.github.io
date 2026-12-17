@@ -14,9 +14,9 @@
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/site.css">
-  <link rel="stylesheet" href="assets/home.css">
+  <link rel="stylesheet" href="assets/home.css?v=janus">
   <script defer src="assets/site.js"></script>
-  <script defer src="assets/portrait.js"></script>
+  <script defer src="assets/portrait.js?v=janus"></script>
   <script defer src="assets/work.js"></script>
 </head>
 <body id="top">
@@ -58,19 +58,33 @@
           </div>
         </div>
       </div>
-      <figure class="portrait">
+      <figure class="portrait" id="janus">
         <div class="stage">
           <img class="still" src="assets/points.webp" alt="Hao Liang rendered as a blue point cloud">
           <canvas id="cloud" hidden tabindex="0" role="img" aria-label="Hao Liang in 3D. Drag or use the arrow keys to rotate. Press Home to reset."></canvas>
+          <canvas id="janus-cloud" hidden tabindex="0" role="img" aria-label="Janus point cloud. Drag to rotate or choose 0, 60 or 120 degrees to reveal a portrait."></canvas>
           <img class="photo" src="assets/avatar.jpg" alt="Portrait of Hao Liang" hidden>
           <i></i><i></i><i></i><i></i>
         </div>
-        <figcaption hidden>
+        <figcaption class="original-caption" hidden>
           <span class="hint"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16c3-1 5-2.2 5-4 0-3-5-5-11-5S1 9 1 12s5 5 12 5m-3-3 3 3-3 3"/></svg> Drag to rotate</span>
           <div class="modes" role="group" aria-label="Portrait style">
             <button type="button" aria-pressed="true">Point cloud</button>
             <button type="button" aria-pressed="false">Photo</button>
           </div>
+          <a class="janus-start" href="janus.html" title="Reveal three faces in a single point cloud">
+            <svg viewBox="0 0 32 24" aria-hidden="true"><g stroke="currentColor" fill="none" stroke-width="1.65"><circle cx="9" cy="12" r="8"/><circle cx="16" cy="12" r="8"/><circle cx="23" cy="12" r="8"/></g></svg>
+            Try Janus
+          </a>
+          <span class="janus-prompt" hidden>
+            <button type="button" class="janus-back">← Back</button>
+            <span class="modes" role="group" aria-label="Janus viewpoints">
+              <button type="button" data-yaw="0">0°</button>
+              <button type="button" data-yaw="60">60°</button>
+              <button type="button" data-yaw="120">120°</button>
+            </span>
+            <a href="janus.html">Janus lab ↗</a>
+          </span>
         </figcaption>
       </figure>
     </section>

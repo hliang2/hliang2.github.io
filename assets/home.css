@@ -203,3 +203,34 @@ body:has(.demo.large) { overflow: hidden; }
   .view-help { font-size: 11px; }
   .service time { font-size: 11px; }
 }
+
+/* Inline preview of the Janus experiment */
+.janus-start, .janus-prompt {
+  display:flex;
+  align-items:center;
+  font-size:13px;
+  font-weight:540;
+  letter-spacing:-.02em;
+}
+.janus-start { gap:6px; color:var(--accent); min-height:36px; }
+.janus-start svg { width:27px; height:21px; }
+.janus-start:hover, .janus-prompt a:hover { text-decoration:underline; text-underline-offset:3px; }
+.janus-start[aria-busy] { cursor:wait; }
+.show-janus .stage > :is(img,#cloud), .show-janus figcaption > :not(.janus-prompt) { display:none; }
+.janus-prompt { gap:24px; }
+.janus-prompt a { color:var(--accent); }
+.janus-back { font-size:inherit; color:var(--muted); }
+.janus-back:hover { color:var(--ink); }
+.janus-prompt .modes button { font-family:var(--mono); }
+#janus-cloud { position:absolute; inset:0; height:100%; width:auto; margin:auto; cursor:grab; touch-action:none; }
+#janus-cloud:active { cursor:grabbing; }
+@media (min-width:761px) and (max-width:1090px), (max-width:490px) {
+  .portrait figcaption { gap:14px; }
+  .janus-prompt { gap:14px; }
+  .janus-start, .janus-prompt { font-size:12px; }
+  .janus-start svg { width:22px; }
+  .original-caption .hint { font-size:0; gap:0; }
+}
+@media (max-width:370px) {
+  .janus-prompt, .portrait figcaption { gap:8px; }
+}

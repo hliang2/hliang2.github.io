@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Janus — One point cloud, three views · Hao Liang</title>
+  <meta name="description" content="Turn a single cloud of 60,000 identical points to reveal three different images. A hands-on experiment about the Janus problem in 3D vision by Hao Liang.">
+  <meta property="og:title" content="Janus — One point cloud, three views">
+  <meta property="og:url" content="https://hliang2.github.io/janus.html">
+  <meta property="og:image" content="https://hliang2.github.io/assets/janus/preview.jpg">
+  <meta property="og:image:alt" content="One point cloud revealing different faces at 0, 60 and 120 degrees">
+  <link rel="canonical" href="https://hliang2.github.io/janus.html">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/janus/lab.css">
+  <script defer src="assets/site.js"></script>
+  <script type="module" src="assets/janus/lab.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <div class="shell bar">
+      <a class="brand" href="index.html#top" aria-label="Hao Liang, home">Hao Liang</a>
+      <button type="button" class="menu" aria-controls="nav" aria-expanded="false" aria-label="Toggle menu" hidden><span></span><span></span></button>
+      <nav id="nav" aria-label="Main">
+        <a href="index.html#work">Research</a>
+        <a href="publications.html">Publications</a>
+        <a href="index.html#about">About</a>
+        <a href="#contact">Contact</a>
+        <a class="cv" href="assets/CV.pdf" target="_blank" rel="noopener" aria-label="Curriculum vitae (PDF)">CV <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="shell">
+    <article class="lab">
+      <div class="intro">
+        <div class="micro">Interactive experiment</div>
+        <h1>Janus<span>.</span></h1>
+        <p>One cloud of <strong>60,000 points</strong> hides three images. Drag to rotate it, or choose a view below.</p>
+      </div>
+      <div class="choices">
+        <div class="presets" role="group" aria-label="Scene">
+          <button data-preset="people" aria-pressed="true">Portraits</button>
+          <button data-preset="art" aria-pressed="false">Paintings</button>
+          <button data-preset="type" aria-pressed="false">Type</button>
+          <button id="create" aria-haspopup="dialog"><span>+</span> Create</button>
+        </div>
+        <div class="views" role="group" aria-label="Target views">
+          <button data-view="0" aria-pressed="true"><span><img alt="Hao Liang" src="assets/avatar.jpg"></span>0°</button>
+          <button data-view="60" aria-pressed="false"><span><img alt="Woman with curly hair" src="assets/publications/carousel-portrait.jpg"></span>60°</button>
+          <button data-view="120" aria-pressed="false"><span><img alt="Man in a jacket" src="assets/publications/carousel-jacket.jpg"></span>120°</button>
+        </div>
+        <div class="options">
+          <button id="export" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M3 15v5h18v-5"/></svg> Download PLY</button>
+          <button id="dots" role="switch" aria-checked="false"><i></i>Raw points</button>
+        </div>
+      </div>
+      <figure>
+        <div class="scene">
+          <canvas id="projection" width="512" height="512" tabindex="0" role="img" aria-label="Janus point cloud. Drag or use arrow keys to orbit. Home resets the camera."></canvas>
+          <i></i><i></i><i></i><i></i>
+          <span role="status" id="state">Loading points…</span>
+          <noscript>Enable JavaScript to rotate the cloud.</noscript>
+        </div>
+        <figcaption>
+          <button type="button" id="tour" aria-label="Play rotation" title="Play rotation">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3v18l15-9Z"/><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
+          </button>
+          <input type="range" id="turn" min="0" max="120" step="1" value="0" aria-label="Rotate between the three target views">
+          <output id="degrees" for="turn">0°</output>
+          <button type="button" id="reset" title="Reset view" aria-label="Reset view"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6m-6 0a8.5 8.5 0 1 1 .7 6"/></svg></button>
+        </figcaption>
+      </figure>
+    </article>
+    <section class="notes">
+      <div>
+        <h2>Why Janus?</h2>
+        <p>In 3D generation, a person can look convincing from the front and have another face on the back of their head. This is the Janus problem. Here I’ve built that ambiguity on purpose. The person changes when you move the camera.</p>
+      </div>
+      <div>
+        <h2>How it works</h2>
+        <p>I fit one set of 3D coordinates to three target images at 0°, 60° and 120°. Every point contributes the same amount of ink. Where projections overlap, the image gets darker. Only the camera moves.</p>
+        <p>Try <strong>Raw points</strong> to turn off smoothing. Between the target angles, the faces dissolve into dots. The PLY file contains just the 60,000 XYZ positions.</p>
+      </div>
+    </section>
+  </main>
+  <dialog id="builder" aria-labelledby="make-title">
+    <form id="make">
+      <div class="dialog-heading">
+        <h2 id="make-title">Create a cloud</h2>
+        <button id="close" type="button" aria-label="Close">×</button>
+      </div>
+      <p>Choose an image or type a short word for each view. For a shape, use a dark silhouette on white. Photos are cropped to a square and processed in your browser. Short words and centered subjects work best.</p>
+      <div class="inputs"></div>
+      <p id="report" role="status"></p>
+      <button type="submit" id="build">Fit 60,000 points</button>
+    </form>
+  </dialog>
+  <footer id="contact">
+    <div class="shell">
+      <div class="contact-info">
+        <div>
+          <h2 class="micro">Contact</h2>
+          <a class="email" href="mailto:hl106@rice.edu">hl106@rice.edu <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+        </div>
+        <nav aria-label="Profiles">
+          <a href="https://scholar.google.com/citations?user=9mdAaEEAAAAJ&amp;hl=en">Google Scholar</a>
+          <a href="https://github.com/hliang2">GitHub</a>
+          <a href="https://www.linkedin.com/in/hao-liang-5b5020198/">LinkedIn</a>
+          <a href="assets/CV.pdf">CV</a>
+        </nav>
+      </div>
+      <div class="colophon">
+        <span>© 2026 Hao Liang</span>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

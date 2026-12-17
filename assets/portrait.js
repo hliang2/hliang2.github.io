@@ -3,7 +3,7 @@
   const canvas = stage.querySelector('canvas');
   const still = stage.querySelector('.still');
   const photo = stage.querySelector('.photo');
-  const modes = [...stage.querySelectorAll('.modes button')];
+  const modes = [...stage.querySelectorAll('div.modes button')];
   const hint = stage.querySelector('.hint');
   const caption = stage.querySelector('figcaption');
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
@@ -26,6 +26,56 @@
     mode(!photo.hidden);
   }
   canvas.addEventListener('webglcontextlost', fallback);
+
+  // Janus is loaded only on request. Keep the original portrait and photo
+  // available without allocating a second WebGL context.
+  const demo = stage.querySelector('.janus-start');
+  const janus = stage.querySelector('#janus-cloud');
+  const prompt = stage.querySelector('.janus-prompt');
+  const views = [...prompt.querySelectorAll('[data-yaw]')];
+  let camera;
+  async function openJanus() {
+    if (demo.hasAttribute('aria-busy')) return;
+    demo.setAttribute('aria-busy', 'true');
+    try {
+      if (!camera) {
+        const {loadCloud, orbit} = await import('./janus/cloud.js');
+        const points = await loadCloud('people');
+        camera = orbit(janus, (yaw, tilt) => {
+          views.forEach(button => button.setAttribute('aria-pressed',
+            Math.abs(tilt)<1 && Math.abs((yaw%360+360)%360 - Number(button.dataset.yaw))<.5));
+        }, () => {});
+        camera.set(points);
+      }
+      stage.classList.add('show-janus');
+      janus.hidden = prompt.hidden = false;
+      janus.focus({preventScroll:true});
+      camera.focus(0,true);
+      if (motion.matches) camera.tour();
+    } catch {
+      location.href = demo.href;
+    } finally {
+      demo.removeAttribute('aria-busy');
+    }
+  }
+  demo.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+    e.preventDefault();
+    openJanus();
+  });
+  views.forEach(button=>button.addEventListener('click',()=>camera.focus(Number(button.dataset.yaw))));
+  function leaveJanus() {
+    if (!camera || janus.hidden) return;
+    camera.stop();
+    prompt.hidden = janus.hidden = true;
+    stage.classList.remove('show-janus');
+    if (location.hash === '#janus') history.replaceState(null,'',location.pathname + location.search);
+    demo.focus({preventScroll:true});
+  }
+  stage.querySelector('.janus-back').addEventListener('click', leaveJanus);
+  stage.addEventListener('keydown',e=>{ if (e.key==='Escape') leaveJanus(); });
+  if (location.hash === '#janus') openJanus();
+  window.addEventListener('hashchange',()=>{ if (location.hash === '#janus') openJanus(); });
 
   async function setup() {
     const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'low-power' });
